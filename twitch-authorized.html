@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twitch permission – OGGameClips</title><style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1b1f24;background:#fff}
+h1{margin-bottom:4px}nav{margin:16px 0 32px;display:flex;gap:18px}nav a{color:#d6246e;font-weight:600}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid #ddd;font-size:14px;color:#555}
+</style></head><body>
+<h1>OGGameClips</h1>
+<nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+<div id="ok">
+<h2>Thank you – permission received ✅</h2>
+<p>You have allowed OGGameClips to download your existing Twitch clips. We only use this to make short highlight
+videos that credit you and link to your channel, as agreed with you in writing.</p>
+<p>You can close this page. To withdraw permission at any time, go to <strong>Twitch → Settings → Connections</strong>
+and disconnect <em>OGGameClips</em>. Downloaded clip files are then deleted from our computer.</p>
+</div>
+<div id="denied" hidden>
+<h2>No permission given</h2>
+<p>You declined the request, so OGGameClips cannot download your clips. Nothing else changes. If this was a mistake,
+ask for the link again.</p>
+</div>
+<script>
+  // Show the right message and remove the one-time code from the address bar and browser history.
+  var p = new URLSearchParams(location.search);
+  if (p.get("error")) { document.getElementById("ok").hidden = true; document.getElementById("denied").hidden = false; }
+  if (location.search) history.replaceState(null, "", location.pathname);
+</script>
+<footer>OGGameClips · Contact: <a href="mailto:CONTACT_EMAIL_HERE">CONTACT_EMAIL_HERE</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></footer>
+</body></html>
